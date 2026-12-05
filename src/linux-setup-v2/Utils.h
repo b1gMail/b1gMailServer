@@ -53,7 +53,6 @@ class Utils
 {
 public:
     static std::string getIP();
-    static bool installAlterMIME();
     static bool installLibs();
     static bool installFile(std::string srcFile, std::string destFile, mode_t perms);
     static bool fileExists(std::string fileName);

@@ -285,11 +285,6 @@ void SetupServer::install(string &errorMsg)
     string queueCHOwnCommand = string("chown -R ") + this->userName + string(":") + this->userGroup + string(" /opt/b1gmailserver/queue");
     system(queueCHOwnCommand.c_str());
 
-    //
-    // install alterMIME
-    //
-    Utils::installAlterMIME();
-
 #ifndef __APPLE__
     //
     // add service to runlevel

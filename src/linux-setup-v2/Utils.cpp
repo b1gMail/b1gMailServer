@@ -92,47 +92,6 @@ string Utils::getIP()
 }
 #endif
 
-bool Utils::installAlterMIME()
-{
-    if(!Utils::fileExists("/opt/b1gmailserver/3rdparty"))
-        mkdir("/opt/b1gmailserver/3rdparty", 0755);
-    if(!Utils::fileExists("/opt/b1gmailserver/3rdparty/altermime"))
-        mkdir("/opt/b1gmailserver/3rdparty/altermime", 0755);
-
-    // get archive using CURL...
-    if(Utils::fileExists("/usr/bin/curl"))
-    {
-        system("/usr/bin/curl " ALTERMIME_URL " > /opt/b1gmailserver/3rdparty/altermime/altermime-current.tar.gz 2>/dev/null");
-    }
-
-    // ...or using WGET
-    else if(Utils::fileExists("/usr/bin/wget"))
-    {
-        system("/usr/bin/wget -q --output-document=/opt/b1gmailserver/3rdparty/altermime/altermime-current.tar.gz " ALTERMIME_URL " 2>/dev/null");
-    }
-
-    // download success?
-    if(Utils::fileExists("/opt/b1gmailserver/3rdparty/altermime/altermime-current.tar.gz"))
-    {
-        // extract
-        system("tar --directory=/opt/b1gmailserver/3rdparty/altermime/ -xzf /opt/b1gmailserver/3rdparty/altermime/altermime-current.tar.gz 2>/dev/null");
-
-        // delete archive
-        unlink("/opt/b1gmailserver/3rdparty/altermime/altermime-current.tar.gz");
-
-        // extract success?
-        if(Utils::fileExists("/opt/b1gmailserver/3rdparty/altermime/altermime"))
-        {
-            // create link
-            if(!Utils::fileExists("/opt/b1gmailserver/bin/altermime"))
-                system("ln -s /opt/b1gmailserver/3rdparty/altermime/altermime /opt/b1gmailserver/bin/altermime");
-        }
-    }
-
-    return(Utils::fileExists("/opt/b1gmailserver/3rdparty/altermime/altermime")
-            && Utils::fileExists("/opt/b1gmailserver/bin/altermime"));
-}
-
 bool Utils::installLibs()
 {
     bool runLDConfig = false;

@@ -170,9 +170,6 @@ bool doUpdate()
         versionFile.close();
     }
 
-    // install alterMIME
-    Utils::installAlterMIME();
-
     //
     // start queue process
     //
